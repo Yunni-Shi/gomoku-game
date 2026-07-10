@@ -2,32 +2,83 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="扣子编程，你的 AI 开发伙伴已就位" />
-    <title>扣子编程 - AI 开发伙伴</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="description" content="轻量五子棋 - 支持单人对AI和双人对战" />
+    <title>五子棋</title>
     <link rel="stylesheet" href="/styles/main.css" />
   </head>
   <body>
     <div id="app">
-      <main class="main-wrapper">
-        <div class="content-container">
-          <img
-            src="https://lf-coze-web-cdn.coze.cn/obj/eden-cn/lm-lgvj/ljhwZthlaukjlkulzlp/coze-coding/icon/coze-coding.gif"
-            alt="扣子编程 Logo"
-            class="logo-image"
-          />
-          <div>
-            <div class="text-container">
-              <h1 class="heading">
-                应用开发中
-              </h1>
-              <p class="description">
-                请稍后，页面即将呈现
-              </p>
-            </div>
+      <!-- 顶部标题栏 -->
+      <header class="header">
+        <h1 class="title">五子棋</h1>
+        <p class="subtitle">GOMOKU</p>
+      </header>
+
+      <!-- 游戏状态栏 -->
+      <div class="status-bar">
+        <div class="player-indicator" id="playerIndicator">
+          <span class="stone-icon black-stone"></span>
+          <span class="player-name" id="currentPlayerName">黑棋</span>
+          <span class="turn-text">落子</span>
+        </div>
+        <div class="mode-badge" id="modeBadge">单人模式</div>
+      </div>
+
+      <!-- 棋盘容器 -->
+      <div class="board-container" id="boardContainer">
+        <canvas id="boardCanvas"></canvas>
+        <!-- 胜利弹窗 -->
+        <div class="win-overlay" id="winOverlay">
+          <div class="win-dialog">
+            <div class="win-icon" id="winIcon"></div>
+            <h2 class="win-title" id="winTitle">黑棋获胜!</h2>
+            <p class="win-desc">恭喜取得胜利</p>
+            <button class="btn btn-primary" id="winRestartBtn">再来一局</button>
           </div>
         </div>
-      </main>
+      </div>
+
+      <!-- 控制面板 -->
+      <div class="controls">
+        <div class="control-group">
+          <button class="btn btn-outline" id="undoBtn" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            悔棋
+          </button>
+          <button class="btn btn-outline" id="restartBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            重新开始
+          </button>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-mode" id="modeBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            切换双人模式
+          </button>
+        </div>
+      </div>
+
+      <!-- 底部信息 -->
+      <footer class="footer">
+        <span>单人模式: 你执黑 vs AI</span>
+        <span class="divider">|</span>
+        <span>双人模式: 本地对战</span>
+      </footer>
     </div>
+
+    <script src="/scripts/game.js"></script>
   </body>
 </html>
